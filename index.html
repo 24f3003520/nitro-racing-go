@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nitro Racing GO</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="game" width="1280" height="720"></canvas>
+
+    <!-- MAIN MENU -->
+    <section id="menu" class="screen">
+      <div class="brand">
+        <h1><span class="nitro-word">NITRO</span> RACING <span class="go-word">GO</span></h1>
+        <p class="tagline">Boost. Drift. Win.</p>
+      </div>
+      <div class="menu-panel">
+        <label class="field">
+          <span>Laps</span>
+          <div class="stepper">
+            <button data-step="-1" class="lap-step">-</button>
+            <span id="lapValue">3</span>
+            <button data-step="1" class="lap-step">+</button>
+          </div>
+        </label>
+        <label class="field">
+          <span>Opponents</span>
+          <div class="stepper">
+            <button data-step="-1" class="ai-step">-</button>
+            <span id="aiValue">5</span>
+            <button data-step="1" class="ai-step">+</button>
+          </div>
+        </label>
+        <button id="startBtn" class="primary-btn">START RACE</button>
+        <button id="controlsBtn" class="secondary-btn">CONTROLS</button>
+      </div>
+    </section>
+
+    <!-- CONTROLS OVERLAY -->
+    <section id="controls" class="screen hidden">
+      <div class="menu-panel">
+        <h2>Controls</h2>
+        <ul class="controls-list">
+          <li><kbd>&uarr;</kbd> / <kbd>W</kbd> Accelerate</li>
+          <li><kbd>&darr;</kbd> / <kbd>S</kbd> Brake / Reverse</li>
+          <li><kbd>&larr;</kbd> <kbd>&rarr;</kbd> / <kbd>A</kbd> <kbd>D</kbd> Steer</li>
+          <li><kbd>SHIFT</kbd> / <kbd>SPACE</kbd> Nitro Boost</li>
+          <li><kbd>P</kbd> / <kbd>ESC</kbd> Pause</li>
+        </ul>
+        <button id="backBtn" class="primary-btn">BACK</button>
+      </div>
+    </section>
+
+    <!-- COUNTDOWN -->
+    <div id="countdown" class="hidden"></div>
+
+    <!-- HUD -->
+    <div id="hud" class="hidden">
+      <div class="hud-top">
+        <div class="hud-chip" id="posChip">1<span class="ord">st</span></div>
+        <div class="hud-chip" id="lapChip">LAP 1/3</div>
+        <div class="hud-chip" id="timeChip">00:00.00</div>
+      </div>
+      <div class="hud-bottom">
+        <div class="gauge speed-gauge">
+          <div class="gauge-label">SPEED</div>
+          <div class="gauge-track"><div id="speedFill" class="gauge-fill"></div></div>
+        </div>
+        <div class="gauge nitro-gauge">
+          <div class="gauge-label">NITRO</div>
+          <div class="gauge-track"><div id="nitroFill" class="gauge-fill nitro"></div></div>
+        </div>
+      </div>
+      <div id="minimap"><canvas id="minimapCanvas" width="180" height="180"></canvas></div>
+    </div>
+
+    <!-- PAUSE -->
+    <section id="pause" class="screen hidden">
+      <div class="menu-panel">
+        <h2>Paused</h2>
+        <button id="resumeBtn" class="primary-btn">RESUME</button>
+        <button id="restartBtn" class="secondary-btn">RESTART</button>
+        <button id="quitBtn" class="secondary-btn">QUIT TO MENU</button>
+      </div>
+    </section>
+
+    <!-- RESULTS -->
+    <section id="results" class="screen hidden">
+      <div class="menu-panel">
+        <h2 id="resultsTitle">RACE FINISHED</h2>
+        <div id="podium"></div>
+        <ol id="resultsList" class="results-list"></ol>
+        <button id="raceAgainBtn" class="primary-btn">RACE AGAIN</button>
+        <button id="menuBtn" class="secondary-btn">MAIN MENU</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="src/audio.js"></script>
+  <script src="src/particles.js"></script>
+  <script src="src/track.js"></script>
+  <script src="src/car.js"></script>
+  <script src="src/input.js"></script>
+  <script src="src/ui.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>
